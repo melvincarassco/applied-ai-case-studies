@@ -1,31 +1,153 @@
 :root {
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --bg-page: #fafaf9;
+  --bg-card: #ffffff;
+  --bg-subtle: #f5f5f4;
+  --bg-elevated: #f4f4f5;
+  --border-main: #e7e5e4;
+  --border-strong: #d6d3d1;
+  --text-primary: #18181b;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+  --grid-dot: rgba(161, 161, 170, 0.34);
+  --svg-node-bg: #ffffff;
+  --svg-node-stroke: #d4d4d8;
+  --svg-text: #18181b;
+  --svg-sub: #71717a;
+  --svg-edge: #a1a1aa;
+
+  --accent: #1e40af;
+  --accent-hover: #1e3a8a;
+  --accent-soft: rgba(30, 64, 175, 0.07);
+  --accent-border: rgba(30, 64, 175, 0.24);
+}
+
+html.dark {
+  --bg-page: #090e1a;
+  --bg-card: #111827;
+  --bg-subtle: #0d1424;
+  --bg-elevated: #1e293b;
+  --border-main: #1f2937;
+  --border-strong: #334155;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --grid-dot: rgba(100, 116, 139, 0.24);
+  --svg-node-bg: #151e32;
+  --svg-node-stroke: #334155;
+  --svg-text: #f8fafc;
+  --svg-sub: #94a3b8;
+  --svg-edge: #475569;
 }
 
 body {
   font-family: var(--font-sans);
-  background-color: #f8fafc;
-  color: #0f172a;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .font-mono-code {
   font-family: var(--font-mono);
 }
 
+.surface-card {
+  background-color: var(--bg-card);
+  border-color: var(--border-main);
+}
+
+.surface-subtle {
+  background-color: var(--bg-subtle);
+  border-color: var(--border-main);
+}
+
+.surface-elevated {
+  background-color: var(--bg-elevated);
+  border-color: var(--border-main);
+}
+
+.text-main {
+  color: var(--text-primary);
+}
+.text-sec {
+  color: var(--text-secondary);
+}
+.text-mut {
+  color: var(--text-muted);
+}
+
+.accent-bg {
+  background-color: var(--accent);
+}
+.accent-bg:hover {
+  background-color: var(--accent-hover);
+}
+.accent-text {
+  color: var(--accent);
+}
+.accent-soft-bg {
+  background-color: var(--accent-soft);
+}
+.accent-border {
+  border-color: var(--accent-border);
+}
+
+.blueprint-grid {
+  background-color: var(--bg-card);
+  background-image: radial-gradient(var(--grid-dot) 1.25px, transparent 1.25px);
+  background-size: 20px 20px;
+}
+
+.flow-edge {
+  stroke-dasharray: 6 6;
+  animation: flowDash 1.15s linear infinite;
+}
+
+.flow-edge-fast {
+  stroke-dasharray: 5 5;
+  animation: flowDash 0.65s linear infinite;
+}
+
+@keyframes flowDash {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
 .svg-node {
   cursor: pointer;
-  transition: transform 0.16s ease, filter 0.16s ease;
+  transition: opacity 0.2s ease;
 }
 
 .svg-node:hover rect.node-bg {
-  stroke: #059669;
-  stroke-width: 2;
+  stroke: var(--accent);
+  stroke-width: 2.2;
+}
+
+.pulse-dot {
+  animation: pulseRing 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulseRing {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
 }
 
 .trace-line {
-  animation: fadeSlideIn 0.22s ease forwards;
+  animation: fadeSlideIn 0.24s ease forwards;
 }
 
 @keyframes fadeSlideIn {
