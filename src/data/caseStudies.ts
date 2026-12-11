@@ -1,4 +1,4 @@
-export type CaseStudyId = "atlas-rag" | "prism-gateway" | "nexus-agents";
+export type CaseStudyId = "atlas-rag" | "prism-gateway" | "nexus-agents" | "incident-triage-agent";
 
 export interface TraceLine {
   stepIdx: number;
@@ -29,7 +29,7 @@ export interface CaseStudy {
   techStack: string[];
   highlights: { icon: string; value: string; label: string }[];
   diagramTitle: string;
-  diagramType: "linear-6" | "branch-gateway" | "parallel-dag";
+  diagramType: "linear-6" | "branch-gateway" | "parallel-dag" | "langgraph-hitl";
   scenarios: { id: string; label: string }[];
   defaultScenario: string;
   steps: { title: string; detail: string }[];
@@ -377,6 +377,112 @@ export const CASE_STUDIES: Record<CaseStudyId, CaseStudy> = {
             stepIdx: 4,
             tag: "WAVE2",
             text: "STATUS: ESCALATED | SEV-1 ticket created with attached Runbook + SLO evidence.",
+            highlight: true,
+          },
+        ],
+      },
+    },
+  },
+  "incident-triage-agent": {
+    id: "incident-triage-agent",
+    roleTag: "04 · LangGraph SRE",
+    name: "Incident Triage Agent",
+    domain: "Autonomous Remediation",
+    title: "LangGraph State Machine with Structured Gate & Service Restart HITL",
+    description:
+      "Production alerts mix simple FAQ questions with critical P1 outages. A structured entry gate skips unnecessary tool loops for simple queries while gating destructive actions like restart_service behind LangGraph interrupt() approvals.",
+    repoUrl: "https://github.com/melvincarassco/incident-triage-agent",
+    liveConsoleUrl: "https://github.com/melvincarassco/incident-triage-agent#quickstart-local-ollama",
+    techStack: ["LangGraph", "LangChain", "Ollama (qwen3)", "Pydantic", "MemorySaver", "pytest"],
+    highlights: [
+      { icon: "shield-check", value: "Triage Gate", label: "Structured Pydantic TriageDecision at entry" },
+      { icon: "layers", value: "Tool Split", label: "Read-only telemetry vs. high-risk restart_service" },
+      { icon: "shield-alert", value: "interrupt()", label: "LangGraph MemorySaver pause/resume HITL" },
+    ],
+    diagramTitle: "LangGraph Triage & Remediation State Machine",
+    diagramType: "langgraph-hitl",
+    scenarios: [
+      { id: "p1-restart", label: "P1 Down (HITL Restart)" },
+      { id: "faq-fastpath", label: "FAQ Query (Fast-Path)" },
+    ],
+    defaultScenario: "p1-restart",
+    steps: [
+      {
+        title: "Structured Triage Gate",
+        detail:
+          "Classifies incoming alerts into a deterministic Pydantic TriageDecision (needs_investigation=true|false) before invoking any tools.",
+      },
+      {
+        title: "Bounded Investigate Loop",
+        detail:
+          "Runs an LLM + ToolNode loop capped by MAX_INVESTIGATION_STEPS to prevent runaway token or tool-call cycles.",
+      },
+      {
+        title: "Read-Only Telemetry Tools",
+        detail:
+          "Executes safe diagnostic tools (logs, health probes, latency metrics) automatically without human friction.",
+      },
+      {
+        title: "LangGraph interrupt() HITL",
+        detail:
+          "Pauses execution via MemorySaver checkpointing whenever the agent requests a high-risk restart_service action.",
+      },
+      {
+        title: "Command(resume) & Report",
+        detail:
+          "Resumes via Command(resume=...) after human approval, executes the remediation, and produces a structured final report.",
+      },
+    ],
+    rationale: [
+      {
+        id: "triage-gate",
+        title: "Why a Structured Entry Gate before Tool Calling",
+        body: "Routing informational questions ('What does P1 mean?') directly to summarize saves latency and prevents unnecessary tool invocations.",
+      },
+      {
+        id: "tool-split",
+        title: "Why Separate Read-Only vs. High-Risk ToolNodes",
+        body: "Isolating restart_service into a separate high-risk ToolNode behind LangGraph interrupt() guarantees no autonomous service restart happens unapproved.",
+      },
+    ],
+    traces: {
+      "p1-restart": {
+        input: "Alert: 'search-index is returning 500s and appears completely down'",
+        requiresHitl: true,
+        finalStatus: "REMEDIATED",
+        finalTone: "emerald",
+        lines: [
+          { stepIdx: 0, tag: "TRIAG", text: "TriageDecision: severity=P1, needs_investigation=true -> routing to investigate." },
+          { stepIdx: 1, tag: "INVST", text: "Bound LLM requested read-only diagnostics (step 1 / MAX_INVESTIGATION_STEPS)." },
+          { stepIdx: 2, tag: "TOOLS", text: "Read-only telemetry confirmed 500s on search-index pods." },
+          {
+            stepIdx: 3,
+            tag: "HITL ",
+            text: "LangGraph interrupt() triggered for high-risk tool: restart_service(service='search-index').",
+            pauseHere: true,
+          },
+        ],
+        resumeLines: [
+          { stepIdx: 4, tag: "RESUM", text: "Command(resume={'approved': True}) received -> executing high_risk_tools..." },
+          {
+            stepIdx: 4,
+            tag: "DONE ",
+            text: "STATUS: REMEDIATED | search-index restarted and final triage report generated.",
+            highlight: true,
+          },
+        ],
+      },
+      "faq-fastpath": {
+        input: "Query: 'What does P1 severity mean?'",
+        requiresHitl: false,
+        finalStatus: "FAST-PATH OK",
+        finalTone: "emerald",
+        lines: [
+          { stepIdx: 0, tag: "TRIAG", text: "TriageDecision: needs_investigation=false -> skipping investigate & tools." },
+          {
+            stepIdx: 4,
+            tag: "DONE ",
+            text: "STATUS: 200 OK | Routed directly to summarize -> END with 0 tool calls.",
             highlight: true,
           },
         ],

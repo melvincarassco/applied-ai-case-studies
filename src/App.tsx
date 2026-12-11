@@ -70,6 +70,7 @@ export default function App() {
     "atlas-rag": "eng-blocked",
     "prism-gateway": "burst-503",
     "nexus-agents": "sev1-hitl",
+    "incident-triage-agent": "p1-restart",
   });
   const [traceState, setTraceState] = useState<TraceState>("idle");
   const [visibleLines, setVisibleLines] = useState<TraceLine[]>([]);
@@ -288,7 +289,7 @@ export default function App() {
               <div
                 role="tablist"
                 aria-label="Case Studies"
-                className="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-4"
+                className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
               >
                 {(Object.keys(CASE_STUDIES) as CaseStudyId[]).map((key) => {
                   const item = CASE_STUDIES[key];
@@ -524,17 +525,23 @@ export default function App() {
                     );
                   })()}
 
-                  {activeTab === "nexus-agents" && (
+                  {(activeTab === "nexus-agents" || activeTab === "incident-triage-agent") && (
                     <>
                       <div className="flex items-center gap-2">
-                        <span className="font-semibold text-main">Wave Execution Timeline</span>
+                        <span className="font-semibold text-main">
+                          {activeTab === "incident-triage-agent"
+                            ? "LangGraph Execution Timeline"
+                            : "Wave Execution Timeline"}
+                        </span>
                         <span className="text-mut hidden sm:inline">
-                          · Parallel Wave 1 vs. Gated Wave 2
+                          {activeTab === "incident-triage-agent"
+                            ? "· Triage Gate -> Investigate -> interrupt()"
+                            : "· Parallel Wave 1 vs. Gated Wave 2"}
                         </span>
                       </div>
                       <div className="flex items-center gap-2 font-mono-code text-[11px]">
                         <span className="px-2 py-0.5 rounded accent-soft-bg accent-text border accent-border">
-                          Wave 1: Runbook ∥ SLO
+                          {activeTab === "incident-triage-agent" ? "Read Telemetry" : "Wave 1: Runbook ∥ SLO"}
                         </span>
                         <span className="text-mut">→</span>
                         <span
@@ -544,7 +551,7 @@ export default function App() {
                               : "surface-elevated text-sec"
                           }`}
                         >
-                          HITL Gate
+                          {activeTab === "incident-triage-agent" ? "interrupt() HITL" : "HITL Gate"}
                         </span>
                         <span className="text-mut">→</span>
                         <span
@@ -554,7 +561,7 @@ export default function App() {
                               : "surface-elevated text-mut"
                           }`}
                         >
-                          Wave 2: Escalate
+                          {activeTab === "incident-triage-agent" ? "Command(resume)" : "Wave 2: Escalate"}
                         </span>
                       </div>
                     </>

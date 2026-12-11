@@ -74,6 +74,32 @@ export function RationaleVisual({ id }: { id: string }) {
     );
   }
 
+  if (id === "triage-gate") {
+    return (
+      <svg viewBox="0 0 260 46" className="w-full h-auto mt-3">
+        <rect x="2" y="13" width="66" height="20" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" />
+        <text x="35" y="26" textAnchor="middle" fontSize="8.5" fontWeight="600" fill="var(--accent)">Triage Gate</text>
+        <path d="M 68 23 L 94 12 M 68 23 L 94 34" stroke="var(--accent)" strokeWidth="1.4" />
+        <rect x="96" y="4" width="160" height="16" rx="4" fill="var(--svg-node-bg)" stroke="var(--svg-node-stroke)" />
+        <text x="176" y="15" textAnchor="middle" fontSize="8" fill="var(--svg-text)">FAQ -&gt; summarize (0 tools)</text>
+        <rect x="96" y="26" width="160" height="16" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" />
+        <text x="176" y="37" textAnchor="middle" fontSize="8" fill="var(--accent)">P1 -&gt; investigate + HITL</text>
+      </svg>
+    );
+  }
+
+  if (id === "tool-split") {
+    return (
+      <svg viewBox="0 0 260 44" className="w-full h-auto mt-3">
+        <rect x="2" y="10" width="96" height="24" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" />
+        <text x="50" y="25" textAnchor="middle" fontSize="8.5" fontWeight="600" fill="var(--accent)">Read Telemetry</text>
+        <line x1="98" y1="22" x2="132" y2="22" stroke="var(--svg-edge)" strokeWidth="1.4" />
+        <rect x="134" y="10" width="122" height="24" rx="5" fill="rgba(245, 158, 11, 0.14)" stroke="#D97706" />
+        <text x="195" y="25" textAnchor="middle" fontSize="8.5" fontWeight="600" fill="#D97706">HITL: restart_service</text>
+      </svg>
+    );
+  }
+
   return (
     <svg viewBox="0 0 260 44" className="w-full h-auto mt-3">
       <rect x="2" y="10" width="56" height="24" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" />

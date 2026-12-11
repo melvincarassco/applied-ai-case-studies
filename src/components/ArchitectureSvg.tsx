@@ -299,6 +299,77 @@ export function ArchitectureSvg({ study, scenarioId, activeStepIndex, onSelectSt
     );
   }
 
+  if (study.diagramType === "langgraph-hitl") {
+    const fastPath = scenarioId === "faq-fastpath";
+    const s0 = activeStepIndex === 0;
+    const s1 = activeStepIndex === 1;
+    const s2 = activeStepIndex === 2;
+    const s3 = activeStepIndex === 3;
+    const s4 = activeStepIndex === 4;
+
+    return (
+      <svg viewBox="0 0 960 168" className="w-full h-auto block" role="img" aria-label={study.diagramTitle}>
+        <defs>
+          <marker id="arrow-head-lg" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--accent)" />
+          </marker>
+        </defs>
+
+        <g className="svg-node" onClick={() => onSelectStep(0)}>
+          <rect className="node-bg" x="16" y="52" width="144" height="64" rx="10" fill={s0 ? "var(--accent-soft)" : "var(--svg-node-bg)"} stroke={s0 ? "var(--accent)" : "var(--svg-node-stroke)"} strokeWidth={s0 ? 2.2 : 1.25} />
+          <rect x="26" y="42" width="24" height="18" rx="5" fill={s0 ? "var(--accent)" : "var(--bg-elevated)"} />
+          <text x="38" y="54.5" textAnchor="middle" fontSize="10" fontWeight="600" fontFamily="JetBrains Mono, monospace" fill={s0 ? "#FFFFFF" : "var(--svg-sub)"}>01</text>
+          <text x="88" y="80" textAnchor="middle" fontSize="12" fontWeight="600" fill="var(--svg-text)">triage Gate</text>
+          <text x="88" y="99" textAnchor="middle" fontSize="10" fill="var(--svg-sub)">{fastPath ? "Fast-Path: false" : "P1: investigate"}</text>
+        </g>
+
+        {fastPath && (
+          <path d="M 88 116 C 88 152, 868 152, 868 116" fill="none" stroke="var(--accent)" strokeWidth="2" className="flow-edge" markerEnd="url(#arrow-head-lg)" />
+        )}
+
+        <line x1="160" y1="84" x2="198" y2="84" stroke={fastPath ? "var(--svg-edge)" : "var(--accent)"} strokeWidth={fastPath ? 1.4 : 1.8} className={fastPath ? "" : "flow-edge"} markerEnd="url(#arrow-head-lg)" />
+
+        <g className="svg-node" opacity={fastPath ? 0.4 : 1} onClick={() => onSelectStep(1)}>
+          <rect className="node-bg" x="202" y="52" width="150" height="64" rx="10" fill={s1 ? "var(--accent-soft)" : "var(--svg-node-bg)"} stroke={s1 ? "var(--accent)" : "var(--svg-node-stroke)"} strokeWidth={s1 ? 2.2 : 1.25} />
+          <rect x="212" y="42" width="24" height="18" rx="5" fill={s1 ? "var(--accent)" : "var(--bg-elevated)"} />
+          <text x="224" y="54.5" textAnchor="middle" fontSize="10" fontWeight="600" fontFamily="JetBrains Mono, monospace" fill={s1 ? "#FFFFFF" : "var(--svg-sub)"}>02</text>
+          <text x="277" y="80" textAnchor="middle" fontSize="12" fontWeight="600" fill="var(--svg-text)">investigate</text>
+          <text x="277" y="99" textAnchor="middle" fontSize="10" fill="var(--svg-sub)">Bounded ReAct</text>
+        </g>
+
+        <line x1="352" y1="84" x2="390" y2="84" stroke={fastPath ? "var(--svg-edge)" : "var(--accent)"} strokeWidth={fastPath ? 1.4 : 1.8} className={fastPath ? "" : "flow-edge"} markerEnd="url(#arrow-head-lg)" />
+
+        <g className="svg-node" opacity={fastPath ? 0.4 : 1} onClick={() => onSelectStep(2)}>
+          <rect className="node-bg" x="394" y="52" width="150" height="64" rx="10" fill={s2 ? "var(--accent-soft)" : "var(--svg-node-bg)"} stroke={s2 ? "var(--accent)" : "var(--svg-node-stroke)"} strokeWidth={s2 ? 2.2 : 1.25} />
+          <rect x="404" y="42" width="24" height="18" rx="5" fill={s2 ? "var(--accent)" : "var(--bg-elevated)"} />
+          <text x="416" y="54.5" textAnchor="middle" fontSize="10" fontWeight="600" fontFamily="JetBrains Mono, monospace" fill={s2 ? "#FFFFFF" : "var(--svg-sub)"}>03</text>
+          <text x="469" y="80" textAnchor="middle" fontSize="12" fontWeight="600" fill="var(--svg-text)">Read Tools</text>
+          <text x="469" y="99" textAnchor="middle" fontSize="10" fill="var(--svg-sub)">Logs &amp; Metrics</text>
+        </g>
+
+        <line x1="544" y1="84" x2="582" y2="84" stroke={fastPath ? "var(--svg-edge)" : "var(--accent)"} strokeWidth={fastPath ? 1.4 : 1.8} className={fastPath ? "" : "flow-edge"} markerEnd="url(#arrow-head-lg)" />
+
+        <g className="svg-node" opacity={fastPath ? 0.4 : 1} onClick={() => onSelectStep(3)}>
+          <rect className="node-bg" x="586" y="52" width="160" height="64" rx="10" fill={s3 ? "rgba(245, 158, 11, 0.14)" : "var(--svg-node-bg)"} stroke={s3 ? "#D97706" : "var(--svg-node-stroke)"} strokeWidth={s3 ? 2.2 : 1.25} />
+          <rect x="596" y="42" width="24" height="18" rx="5" fill={s3 ? "#D97706" : "var(--bg-elevated)"} />
+          <text x="608" y="54.5" textAnchor="middle" fontSize="10" fontWeight="600" fontFamily="JetBrains Mono, monospace" fill={s3 ? "#FFFFFF" : "var(--svg-sub)"}>04</text>
+          <text x="666" y="80" textAnchor="middle" fontSize="12" fontWeight="600" fill="var(--svg-text)">interrupt() HITL</text>
+          <text x="666" y="99" textAnchor="middle" fontSize="10" fill="#D97706">restart_service</text>
+        </g>
+
+        <line x1="746" y1="84" x2="784" y2="84" stroke="var(--svg-edge)" strokeWidth="1.6" strokeDasharray="4 3" markerEnd="url(#arrow-head-lg)" />
+
+        <g className="svg-node" onClick={() => onSelectStep(4)}>
+          <rect className="node-bg" x="788" y="52" width="156" height="64" rx="10" fill={s4 ? "var(--accent-soft)" : "var(--svg-node-bg)"} stroke={s4 ? "var(--accent)" : "var(--svg-node-stroke)"} strokeWidth={s4 ? 2.2 : 1.25} />
+          <rect x="798" y="42" width="24" height="18" rx="5" fill={s4 ? "var(--accent)" : "var(--bg-elevated)"} />
+          <text x="810" y="54.5" textAnchor="middle" fontSize="10" fontWeight="600" fontFamily="JetBrains Mono, monospace" fill={s4 ? "#FFFFFF" : "var(--svg-sub)"}>05</text>
+          <text x="866" y="80" textAnchor="middle" fontSize="12" fontWeight="600" fill="var(--svg-text)">summarize</text>
+          <text x="866" y="99" textAnchor="middle" fontSize="10" fill="var(--svg-sub)">Command(resume)</text>
+        </g>
+      </svg>
+    );
+  }
+
   const s0 = activeStepIndex === 0;
   const s1 = activeStepIndex === 1;
   const s2 = activeStepIndex === 2;
