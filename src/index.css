@@ -102,6 +102,28 @@ body {
   border-radius: 6px;
   padding: 6px 10px;
   font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.flow-step.active {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.diagram-frame {
+  margin: 16px 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.diagram-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .grid-2 {
